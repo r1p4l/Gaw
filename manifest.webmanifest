@@ -1,0 +1,9 @@
+{
+  "name": "Ripal Chess Engine",
+  "short_name": "Ripal Chess",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10151d",
+  "theme_color": "#10151d",
+  "icons": []
+}
