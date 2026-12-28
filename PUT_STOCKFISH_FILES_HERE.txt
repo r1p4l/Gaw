@@ -1,0 +1,1 @@
+Salin stockfish-19-lite-single.js dan stockfish-19-lite-single.wasm ke folder ini.
