@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ripal Chess Engine</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2430;--muted:#9ba9b8;--accent:#70d6a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f5f7;font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:560px;margin:auto;padding:18px 0 30px}h1{font-size:24px;margin:4px 0}p{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border-radius:16px;padding:14px;margin:14px 0}
+#board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden}
+.square{border:0;border-radius:0;display:grid;place-items:center;padding:0;aspect-ratio:1;font-size:clamp(27px,8vw,48px);line-height:1}
+.light{background:#e8dfca;color:#20242a}.dark{background:#78917e;color:#20242a}
+.square.selected{outline:4px solid #f2c14e;outline-offset:-4px}
+input,select,button,textarea{font:inherit;border-radius:10px;border:1px solid #3a4654;background:#111923;color:#f4f6f8;padding:11px;width:100%}
+button{background:#70d6a5;color:#102019;font-weight:700;border:0;cursor:pointer}
+.row{display:flex;gap:8px}.row>*{flex:1}.label{font-size:12px;color:var(--muted);margin:8px 0 5px}
+#status{color:var(--accent);font-weight:650}#best{font-size:22px;font-weight:750;overflow-wrap:anywhere}
+#pv{font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#d2dae2}
+small{color:var(--muted)}textarea{min-height:74px;resize:vertical}
+</style>
+</head>
+<body>
+<main>
+  <h1>♟ Ripal Chess Engine</h1>
+  <p>Analisis posisi lokal dengan Stockfish 19 · single-thread WASM</p>
+  <section class="panel">
+    <div id="board" aria-label="Papan catur"></div>
+    <div class="label">FEN posisi (tempel FEN untuk memuat posisi)</div>
+    <textarea id="fen">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="load">Muat posisi</button>
+      <button id="start" type="button">Posisi awal</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <div><div class="label">Kedalaman</div><select id="depth"><option>12</option><option selected>16</option><option>20</option><option>24</option></select></div>
+      <div><div class="label">Multi-PV</div><select id="multipv"><option>1</option><option selected>3</option><option>5</option></select></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="analyze">Analisis posisi</button>
+      <button id="stop" style="background:#e7a1a1">Stop</button>
+    </div>
+    <p id="status">Memuat Stockfish…</p>
+    <div class="label">Best move</div><div id="best">—</div>
+    <div class="label">Evaluasi</div><div id="eval">—</div>
+    <div class="label">Variasi utama (UCI)</div><div id="pv">—</div>
+  </section>
+  <small>Catatan: papan ini untuk menampilkan FEN dan analisis. Masukkan FEN dari posisi yang ingin dianalisis. Aplikasi ini bukan overlay sistem di atas aplikasi lain.</small>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
